@@ -69,7 +69,7 @@
     Html5Qrcode.getCameras().then(cameras => {
       if (cameras && cameras.length) {
         html5QrCode.start(
-          cameras[0].id,
+          cameras[1].id,
           {
             fps: 10,
             qrbox: 250
@@ -86,3 +86,4 @@
   </script>
 </body>
 </html>
+
