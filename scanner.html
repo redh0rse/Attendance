@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QR Scanner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #020617;
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    #reader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .result {
+      margin-top: 12px;
+      font-size: 14px;
+      word-break: break-all;
+      color: #22c55e;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Scan QR Code</h2>
+    <p>Point your camera at the QR</p>
+    <div id="reader"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <!-- QR Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <script>
+    function onScanSuccess(decodedText) {
+      document.getElementById("result").innerText =
+        "Scanned Result:\n" + decodedText;
+
+      // 🔕 Stop camera after successful scan
+      html5QrCode.stop();
+
+      // 🔁 OPTIONAL: Redirect or process scanned data
+      // window.location.href = decodedText;
+    }
+
+    function onScanFailure(error) {
+      // Ignore scan errors (keeps scanning)
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+
+    Html5Qrcode.getCameras().then(cameras => {
+      if (cameras && cameras.length) {
+        html5QrCode.start(
+          cameras[0].id,
+          {
+            fps: 10,
+            qrbox: 250
+          },
+          onScanSuccess,
+          onScanFailure
+        );
+      } else {
+        alert("No camera found");
+      }
+    }).catch(err => {
+      alert("Camera permission denied");
+    });
+  </script>
+</body>
+</html>
